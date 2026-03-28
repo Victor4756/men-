@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Kafe Menü</title>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial;
+  background:#ffffff;
+  color:#333;
+}
+
+.container {
+  max-width:600px;
+  margin:auto;
+  padding:20px;
+}
+
+h1 {
+  text-align:center;
+}
+
+.category {
+  margin-top:30px;
+  font-size:20px;
+  font-weight:bold;
+  border-bottom:2px solid #eee;
+}
+
+.item {
+  display:flex;
+  align-items:center;
+  background:#f9f9f9;
+  margin-top:10px;
+  padding:10px;
+  border-radius:12px;
+  transition:0.2s;
+}
+
+.item:hover {
+  transform:scale(1.02);
+}
+
+.item img {
+  width:70px;
+  height:70px;
+  border-radius:10px;
+  margin-right:10px;
+}
+
+.price {
+  margin-left:auto;
+  font-weight:bold;
+  color:#4CAF50;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>☕ Menü</h1>
+
+<div id="menu"></div>
+
+</div>
+
+<script>
+
+function renderMenu() {
+  const data = JSON.parse(localStorage.getItem("menu")) || [];
+  const menuDiv = document.getElementById("menu");
+
+  menuDiv.innerHTML = "";
+
+  let categories = {};
+
+  data.forEach(item => {
+    if(!categories[item.category]) {
+      categories[item.category] = [];
+    }
+    categories[item.category].push(item);
+  });
+
+  for (let cat in categories) {
+    menuDiv.innerHTML += `<div class="category">${cat}</div>`;
+
+    categories[cat].forEach(item => {
+      menuDiv.innerHTML += `
+        <div class="item">
+          <img src="${item.image}">
+          <span>${item.name}</span>
+          <span class="price">${item.price}₺</span>
+        </div>
+      `;
+    });
+  }
+}
+
+// otomatik güncelleme
+setInterval(renderMenu, 1000);
+
+renderMenu();
+
+</script>
+
+</body>
+</html>

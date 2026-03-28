@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Admin Panel</title>
+
+<style>
+body {
+  font-family: Arial;
+  background:#eef2f7;
+  padding:20px;
+}
+
+.container {
+  max-width:600px;
+  margin:auto;
+}
+
+h1 {
+  text-align:center;
+}
+
+input, select, button {
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+button {
+  background:#4CAF50;
+  color:white;
+  border:none;
+  cursor:pointer;
+}
+
+.item {
+  background:white;
+  padding:10px;
+  margin-top:10px;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.item img {
+  width:50px;
+  height:50px;
+  border-radius:8px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Admin Panel</h1>
+
+<input id="name" placeholder="Ürün adı">
+<input id="price" type="number" placeholder="Fiyat">
+<input id="image" placeholder="Fotoğraf URL">
+
+<select id="category">
+  <option>Kahve</option>
+  <option>Tatlı</option>
+  <option>İçecek</option>
+</select>
+
+<button onclick="addProduct()">Ürün Ekle</button>
+
+<div id="list"></div>
+
+</div>
+
+<script>
+
+let menu = JSON.parse(localStorage.getItem("menu")) || [];
+
+function save() {
+  localStorage.setItem("menu", JSON.stringify(menu));
+}
+
+function render() {
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+
+  menu.forEach((item, i) => {
+    list.innerHTML += `
+      <div class="item">
+        <img src="${item.image}">
+        <span>${item.name} (${item.category}) - ${item.price}₺</span>
+        <button onclick="deleteItem(${i})">Sil</button>
+      </div>
+    `;
+  });
+}
+
+function addProduct() {
+  const name = nameInput.value;
+  const price = priceInput.value;
+  const image = imageInput.value;
+  const category = categorySelect.value;
+
+  if(!name || !price || !image) return alert("Eksik var!");
+
+  menu.push({ name, price, image, category });
+  save();
+  render();
+}
+
+function deleteItem(i) {
+  menu.splice(i,1);
+  save();
+  render();
+}
+
+// input referans
+const nameInput = document.getElementById("name");
+const priceInput = document.getElementById("price");
+const imageInput = document.getElementById("image");
+const categorySelect = document.getElementById("category");
+
+render();
+
+</script>
+
+</body>
+</html>
